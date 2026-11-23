@@ -1,0 +1,15 @@
+
+I've created an install script so you should open an terminal and:
+1. clone the repo 
+git clone "https://github.com/sarenki-hm/dotfiles.git"
+2. go to dir and run 
+sudo chmod -R +x ./install.sh
+3. run a script  
+./install.sh
+
+one line
+git clone "https://github.com/sarenki-hm/dotfiles.git" && sudo chmod -R +x ./install.sh && ./install.sh
+
+
+sudo snapper list-configs
+sudo btrfs subvolume list -p / 
