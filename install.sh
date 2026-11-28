@@ -4,7 +4,7 @@ sudo zypper install -y zsh
 chsh -s $(which zsh)
 
 # sudo zypper install -y go rust luajit lua54-devel lua-fennel podman
-sudo zypper install -y wget rofi wezterm curl gawk wget mpv mpv-mpris 7zip chromium fzf fd ripgrep bat eza stow
+sudo zypper install -y wget rofi wezterm curl gawk wget mpv mpv-mpris 7zip chromium fzf fd ripgrep stow
 sudo zypper install -y tealdeer 
 sudo zypper install -y bat eza yad 
 sudo zypper install -y meld qalculate-gtk fx

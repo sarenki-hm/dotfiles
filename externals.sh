@@ -9,5 +9,5 @@ wget "https://github.com/denisidoro/navi/releases/download/v2.24.0/navi-v2.24.0-
 # atool --extract navi-*
 mv navi ~/.bin/
 chmod +x ~/.bin/navi
-rm navi-*
+# rm navi-*
 
