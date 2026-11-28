@@ -117,8 +117,8 @@ add-zsh-hook preexec _fasder_preexec
 
 # completions - use double qoutes to prevent Zsh's suffix aliases
 fpath=($XDG_CONFIG_HOME/zsh/completions $fpath)
-source <("yt.clj" completions)
-source <("clipcat.clj" completions)
+# source <("yt.clj" completions)
+# source <("clipcat.clj" completions)
 source <(navi widget zsh) # ctrl-g
 
 command_not_found_handle() {
