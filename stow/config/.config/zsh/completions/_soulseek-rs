@@ -1,0 +1,3784 @@
+#compdef soulseek-rs
+
+autoload -U is-at-least
+
+_soulseek-rs() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+'-V[Print version]' \
+'--version[Print version]' \
+":: :_soulseek-rs_commands" \
+"*::: :->soulseek-rs" \
+&& ret=0
+    case $state in
+    (soulseek-rs)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-command-$line[1]:"
+        case $line[1] in
+            (search)
+_arguments "${_arguments_options[@]}" : \
+'--min-bitrate=[Drop results below this bitrate in kbps]:KBPS:_default' \
+'*--exclude=[Drop results whose path contains this term; repeat for several]:TERM:_default' \
+'*--extension=[Keep only this file extension, with or without a dot; repeat for several]:EXT:_default' \
+'--min-size=[Drop results smaller than this many bytes]:BYTES:_default' \
+'--max-size=[Drop results larger than this many bytes]:BYTES:_default' \
+'-n+[Print at most this many results (0 means all)]:LIMIT:_default' \
+'--limit=[Print at most this many results (0 means all)]:LIMIT:_default' \
+'--sort=[Result order]:SORT:((best\:"Free slot first, then bitrate, peer speed, and size"
+size\:"Largest file first"
+bitrate\:"Highest bitrate first"
+speed\:"Fastest peer first"))' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--free-slots[Keep only peers advertising a free upload slot]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+':query -- What to search for:_default' \
+&& ret=0
+;;
+(download)
+_arguments "${_arguments_options[@]}" : \
+'--size=[File size in bytes, as reported by \`search\` or \`browse\`]:SIZE:_default' \
+'-t+[Seconds to wait for each transfer before giving up]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for each transfer before giving up]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'(--size)--stdin[Read records from stdin\: \`search --json\` output, or TAB-separated \`search\` text lines]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::user -- Peer holding the file:_default' \
+'::path -- Remote path exactly as printed by `search` or `browse`:_default' \
+&& ret=0
+;;
+(transfer)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__transfer_commands" \
+"*::: :->transfer" \
+&& ret=0
+
+    case $state in
+    (transfer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-transfer-command-$line[1]:"
+        case $line[1] in
+            (cancel)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- The other side of the transfer:_default' \
+':path -- Remote path exactly as printed by `search`, `browse`, or `serve`:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__transfer__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-transfer-help-command-$line[1]:"
+        case $line[1] in
+            (cancel)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(get)
+_arguments "${_arguments_options[@]}" : \
+'--pick=[Which results to download]:PICK:((best\:"The single best-ranked result"
+first\:"The first result that arrives, without waiting out the search"
+all\:"Every result, subject to --limit"))' \
+'-n+[With \`--pick all\`, download at most this many (0 means all)]:LIMIT:_default' \
+'--limit=[With \`--pick all\`, download at most this many (0 means all)]:LIMIT:_default' \
+'--min-bitrate=[Drop results below this bitrate in kbps]:KBPS:_default' \
+'*--exclude=[Drop results whose path contains this term; repeat for several]:TERM:_default' \
+'*--extension=[Keep only this file extension, with or without a dot; repeat for several]:EXT:_default' \
+'--min-size=[Drop results smaller than this many bytes]:BYTES:_default' \
+'--max-size=[Drop results larger than this many bytes]:BYTES:_default' \
+'-t+[Seconds to wait for each transfer before giving up]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for each transfer before giving up]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--free-slots[Keep only peers advertising a free upload slot]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+':query -- What to search for:_default' \
+&& ret=0
+;;
+(browse)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Seconds to wait for the listing]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for the listing]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- User whose shares to list:_default' \
+&& ret=0
+;;
+(wish)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__wish_commands" \
+"*::: :->wish" \
+&& ret=0
+
+    case $state in
+    (wish)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-wish-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':query -- What to keep looking for:_default' \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':query -- The wish to drop, as shown by `wish list`:_default' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(run)
+_arguments "${_arguments_options[@]}" : \
+'--only=[Only run this wish instead of all of them]:QUERY:_default' \
+'--min-bitrate=[Drop results below this bitrate in kbps]:KBPS:_default' \
+'*--exclude=[Drop results whose path contains this term; repeat for several]:TERM:_default' \
+'*--extension=[Keep only this file extension, with or without a dot; repeat for several]:EXT:_default' \
+'--min-size=[Drop results smaller than this many bytes]:BYTES:_default' \
+'--max-size=[Drop results larger than this many bytes]:BYTES:_default' \
+'-n+[Print at most this many results per wish (0 means all)]:LIMIT:_default' \
+'--limit=[Print at most this many results per wish (0 means all)]:LIMIT:_default' \
+'--sort=[Result order]:SORT:((best\:"Free slot first, then bitrate, peer speed, and size"
+size\:"Largest file first"
+bitrate\:"Highest bitrate first"
+speed\:"Fastest peer first"))' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--free-slots[Keep only peers advertising a free upload slot]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__wish__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-wish-help-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(run)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(room)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__room_commands" \
+"*::: :->room" \
+&& ret=0
+
+    case $state in
+    (room)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-room-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Seconds to wait for the list]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for the list]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(say)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':room -- Room to post in:_default' \
+':message -- Message text:_default' \
+&& ret=0
+;;
+(users)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Seconds to wait for the membership list]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for the membership list]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':room -- Room whose members to list:_default' \
+&& ret=0
+;;
+(listen)
+_arguments "${_arguments_options[@]}" : \
+'--duration=[Seconds to listen before exiting]:DURATION:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--follow[Listen until interrupted, ignoring --duration]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':room -- Room to listen to:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__room__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-room-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(say)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(users)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(listen)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(message)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__message_commands" \
+"*::: :->message" \
+&& ret=0
+
+    case $state in
+    (message)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-message-command-$line[1]:"
+        case $line[1] in
+            (send)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- Recipient username:_default' \
+':message -- Message text:_default' \
+&& ret=0
+;;
+(read)
+_arguments "${_arguments_options[@]}" : \
+'--duration=[Seconds to listen before exiting]:DURATION:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--follow[Listen until interrupted, ignoring --duration]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__message__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-message-help-command-$line[1]:"
+        case $line[1] in
+            (send)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(read)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+'--duration=[Seconds to stay online before exiting]:DURATION:_default' \
+'--upload-slots=[How many uploads to run at once \[default\: 10\]; the rest queue, privileged users first]:N:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--follow[Stay online until interrupted, ignoring --duration]' \
+'--wishlist[Also re-run the wishlist on the interval the server sets, reporting matches as they arrive]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(daemon)
+_arguments "${_arguments_options[@]}" : \
+'--bind=[Also accept control connections on this address, for clients on other machines. They need the token; the local socket does not]:ADDR:_default' \
+'--upload-slots=[How many uploads to serve at once]:UPLOAD_SLOTS:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__daemon_commands" \
+"*::: :->daemon" \
+&& ret=0
+
+    case $state in
+    (daemon)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-daemon-command-$line[1]:"
+        case $line[1] in
+            (token)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(stop)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__daemon__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-daemon-help-command-$line[1]:"
+        case $line[1] in
+            (token)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(stop)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(user)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Seconds to wait for the server'\''s answer]:TIMEOUT:_default' \
+'--timeout=[Seconds to wait for the server'\''s answer]:TIMEOUT:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- The user to ask the server about:_default' \
+&& ret=0
+;;
+(watch)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__watch_commands" \
+"*::: :->watch" \
+&& ret=0
+
+    case $state in
+    (watch)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-watch-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- The user to watch:_default' \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':user -- The user to stop watching:_default' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__watch__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-watch-help-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(whoami)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-account-command-$line[1]:"
+        case $line[1] in
+            (password)
+_arguments "${_arguments_options[@]}" : \
+'--new-password=[The new password (visible in \`ps\`; prefer --new-password-stdin)]:PASSWORD:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--new-password-stdin[Read the new password from the first line of stdin (takes precedence over --new-password)]' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(logout)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__account__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-account-help-command-$line[1]:"
+        case $line[1] in
+            (password)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(logout)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(shares)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__shares_commands" \
+"*::: :->shares" \
+&& ret=0
+
+    case $state in
+    (shares)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-shares-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':directory -- Folder to start sharing:_default' \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':directory -- Folder to stop sharing:_default' \
+&& ret=0
+;;
+(files)
+_arguments "${_arguments_options[@]}" : \
+'--filter=[Only paths containing this text, case-insensitively]:FILTER:_default' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(reindex)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__shares__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-shares-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(files)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(reindex)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-config-command-$line[1]:"
+        case $line[1] in
+            (path)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(get)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':key -- Setting name, as shown by `config list`:_default' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':key -- Setting name, as shown by `config list`:_default' \
+':value -- New value; an empty string clears it:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__config__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-config-help-command-$line[1]:"
+        case $line[1] in
+            (path)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(portmap)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(skills)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__skills_commands" \
+"*::: :->skills" \
+&& ret=0
+
+    case $state in
+    (skills)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-skills-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+'*--dir=[Skills directory to use instead of the agents found on this machine; repeat for several. Use \`--dir .claude/skills\` to commit the skill alongside a project]:PATH:_files' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+'*--dir=[Skills directory to use instead of the agents found on this machine; repeat for several. Use \`--dir .claude/skills\` to commit the skill alongside a project]:PATH:_files' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'*--dir=[Skills directory to use instead of the agents found on this machine; repeat for several. Use \`--dir .claude/skills\` to commit the skill alongside a project]:PATH:_files' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__skills__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-skills-help-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_soulseek-rs__subcmd__completions_commands" \
+"*::: :->completions" \
+&& ret=0
+
+    case $state in
+    (completions)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-completions-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+'*--shell=[Shell to act on instead of the ones found on this machine; repeat for several]:SHELL:(bash zsh fish)' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+'*--shell=[Shell to act on instead of the ones found on this machine; repeat for several]:SHELL:(bash zsh fish)' \
+'-u+[Soulseek username]:USERNAME:_default' \
+'--username=[Soulseek username]:USERNAME:_default' \
+'-p+[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password=[Password (visible in \`ps\`; prefer --password-stdin or the OS keychain)]:PASSWORD:_default' \
+'--password-cmd=[Shell command whose stdout is the password, used when nothing else supplies one]:PASSWORD_CMD:_default' \
+'--server=[Server as host\:port]:SERVER:_default' \
+'--listener-port=[Port to accept peer connections on]:LISTENER_PORT:_default' \
+'-d+[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'--download-dir=[Directory downloads are saved to]:DOWNLOAD_DIR:_default' \
+'*--shared-dir=[Directory shared with other peers; repeat for several]:SHARED_DIR:_default' \
+'-c+[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--max-concurrent-downloads=[Maximum simultaneous downloads]:MAX_CONCURRENT_DOWNLOADS:_default' \
+'--search-timeout=[Seconds a search collects results before reporting]:SEARCH_TIMEOUT:_default' \
+'--daemon=[Control a daemon at this address (host\:port) or Unix socket path]:ADDR:_default' \
+'--daemon-token=[Token for a remote daemon; a local socket needs none]:DAEMON_TOKEN:_default' \
+'--config=[Config file to read instead of the default location]:FILE:_files' \
+'--log-file=[Write logs to a file instead of stderr]:LOG_FILE:_files' \
+'--password-stdin[Read the password from the first line of stdin (takes precedence over --password)]' \
+'--no-listener[Do not accept incoming peer connections]' \
+'--listener[Accept incoming peer connections, overriding the config file]' \
+'--no-daemon[Ignore any running daemon and open this run'\''s own session]' \
+'--no-config[Ignore the config file entirely]' \
+'--json[Emit newline-delimited JSON instead of tab-separated text]' \
+'-q[Suppress progress and status output on stderr]' \
+'--quiet[Suppress progress and status output on stderr]' \
+'*-v[Increase log verbosity (repeat up to -vvvv)]' \
+'*--verbose[Increase log verbosity (repeat up to -vvvv)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__completions__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-completions-help-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-command-$line[1]:"
+        case $line[1] in
+            (search)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(download)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(transfer)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__transfer_commands" \
+"*::: :->transfer" \
+&& ret=0
+
+    case $state in
+    (transfer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-transfer-command-$line[1]:"
+        case $line[1] in
+            (cancel)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(browse)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(wish)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__wish_commands" \
+"*::: :->wish" \
+&& ret=0
+
+    case $state in
+    (wish)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-wish-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(run)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(room)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__room_commands" \
+"*::: :->room" \
+&& ret=0
+
+    case $state in
+    (room)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-room-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(say)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(users)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(listen)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(message)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__message_commands" \
+"*::: :->message" \
+&& ret=0
+
+    case $state in
+    (message)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-message-command-$line[1]:"
+        case $line[1] in
+            (send)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(read)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(daemon)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__daemon_commands" \
+"*::: :->daemon" \
+&& ret=0
+
+    case $state in
+    (daemon)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-daemon-command-$line[1]:"
+        case $line[1] in
+            (token)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(stop)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(user)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(watch)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__watch_commands" \
+"*::: :->watch" \
+&& ret=0
+
+    case $state in
+    (watch)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-watch-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(whoami)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-account-command-$line[1]:"
+        case $line[1] in
+            (password)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(logout)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(shares)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__shares_commands" \
+"*::: :->shares" \
+&& ret=0
+
+    case $state in
+    (shares)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-shares-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(files)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(reindex)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(status)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-config-command-$line[1]:"
+        case $line[1] in
+            (path)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(portmap)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(skills)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__skills_commands" \
+"*::: :->skills" \
+&& ret=0
+
+    case $state in
+    (skills)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-skills-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+":: :_soulseek-rs__subcmd__help__subcmd__completions_commands" \
+"*::: :->completions" \
+&& ret=0
+
+    case $state in
+    (completions)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:soulseek-rs-help-completions-command-$line[1]:"
+        case $line[1] in
+            (install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(uninstall)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_soulseek-rs_commands] )) ||
+_soulseek-rs_commands() {
+    local commands; commands=(
+'search:Search the network and print matching files' \
+'download:Download files by user and remote path' \
+'transfer:Transfers in flight' \
+'get:Search, pick automatically, and download in one step' \
+'browse:List the files a user shares' \
+'wish:Standing searches the server re-runs on its own schedule' \
+'room:Chat rooms' \
+'message:Private messages' \
+'serve:Stay online sharing files, reporting each upload as it happens' \
+'daemon:Run as a service other clients connect to, or control one that is' \
+'user:What the server knows about another user' \
+'watch:Keep a daemon updated about users you care about' \
+'whoami:Confirm the credentials and connection work' \
+'account:This account\: its password, and what this machine stores for it' \
+'shares:The folders this client shares' \
+'config:Read and write the config file' \
+'portmap:Check whether the router opens the listen port (UPnP/NAT-PMP)' \
+'skills:Teach a local coding agent this command surface' \
+'completions:Tab completion for bash, zsh, and fish' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account_commands] )) ||
+_soulseek-rs__subcmd__account_commands() {
+    local commands; commands=(
+'password:Change the account'\''s password on the server' \
+'logout:Forget the password stored on this machine, so the next start asks for it again' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs account commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__help_commands() {
+    local commands; commands=(
+'password:Change the account'\''s password on the server' \
+'logout:Forget the password stored on this machine, so the next start asks for it again' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs account help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs account help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__help__subcmd__logout_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__help__subcmd__logout_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs account help logout commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__help__subcmd__password_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__help__subcmd__password_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs account help password commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__logout_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__logout_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs account logout commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__account__subcmd__password_commands] )) ||
+_soulseek-rs__subcmd__account__subcmd__password_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs account password commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__browse_commands] )) ||
+_soulseek-rs__subcmd__browse_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs browse commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions_commands] )) ||
+_soulseek-rs__subcmd__completions_commands() {
+    local commands; commands=(
+'install:Write the completion script where the shell looks for it' \
+'uninstall:Remove the completion script again' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs completions commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__help_commands() {
+    local commands; commands=(
+'install:Write the completion script where the shell looks for it' \
+'uninstall:Remove the completion script again' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs completions help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs completions help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__help__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__help__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs completions help install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__help__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__help__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs completions help uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs completions install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__completions__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__completions__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs completions uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config_commands] )) ||
+_soulseek-rs__subcmd__config_commands() {
+    local commands; commands=(
+'path:Print the path of the config file in use' \
+'list:Print every setting and its effective value' \
+'get:Print one setting' \
+'set:Change one setting in the config file' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs config commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__get_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config get commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help_commands() {
+    local commands; commands=(
+'path:Print the path of the config file in use' \
+'list:Print every setting and its effective value' \
+'get:Print one setting' \
+'set:Change one setting in the config file' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs config help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help__subcmd__get_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config help get commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help__subcmd__path_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help__subcmd__path_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config help path commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__help__subcmd__set_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__help__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config help set commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__path_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__path_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config path commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__config__subcmd__set_commands] )) ||
+_soulseek-rs__subcmd__config__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs config set commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon_commands] )) ||
+_soulseek-rs__subcmd__daemon_commands() {
+    local commands; commands=(
+'token:Print the token remote clients authenticate with' \
+'status:What a running daemon is doing' \
+'stop:Ask a running daemon to shut down' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs daemon commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__help_commands() {
+    local commands; commands=(
+'token:Print the token remote clients authenticate with' \
+'status:What a running daemon is doing' \
+'stop:Ask a running daemon to shut down' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs daemon help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon help status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__stop_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__stop_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon help stop commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__token_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__help__subcmd__token_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon help token commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__stop_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__stop_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon stop commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__daemon__subcmd__token_commands] )) ||
+_soulseek-rs__subcmd__daemon__subcmd__token_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs daemon token commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__download_commands] )) ||
+_soulseek-rs__subcmd__download_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs download commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__get_commands] )) ||
+_soulseek-rs__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs get commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__help_commands() {
+    local commands; commands=(
+'search:Search the network and print matching files' \
+'download:Download files by user and remote path' \
+'transfer:Transfers in flight' \
+'get:Search, pick automatically, and download in one step' \
+'browse:List the files a user shares' \
+'wish:Standing searches the server re-runs on its own schedule' \
+'room:Chat rooms' \
+'message:Private messages' \
+'serve:Stay online sharing files, reporting each upload as it happens' \
+'daemon:Run as a service other clients connect to, or control one that is' \
+'user:What the server knows about another user' \
+'watch:Keep a daemon updated about users you care about' \
+'whoami:Confirm the credentials and connection work' \
+'account:This account\: its password, and what this machine stores for it' \
+'shares:The folders this client shares' \
+'config:Read and write the config file' \
+'portmap:Check whether the router opens the listen port (UPnP/NAT-PMP)' \
+'skills:Teach a local coding agent this command surface' \
+'completions:Tab completion for bash, zsh, and fish' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__account_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__account_commands() {
+    local commands; commands=(
+'password:Change the account'\''s password on the server' \
+'logout:Forget the password stored on this machine, so the next start asks for it again' \
+    )
+    _describe -t commands 'soulseek-rs help account commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__account__subcmd__logout_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__account__subcmd__logout_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help account logout commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__account__subcmd__password_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__account__subcmd__password_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help account password commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__browse_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__browse_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help browse commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__completions_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__completions_commands() {
+    local commands; commands=(
+'install:Write the completion script where the shell looks for it' \
+'uninstall:Remove the completion script again' \
+    )
+    _describe -t commands 'soulseek-rs help completions commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__completions__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__completions__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help completions install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__completions__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__completions__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help completions uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__config_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__config_commands() {
+    local commands; commands=(
+'path:Print the path of the config file in use' \
+'list:Print every setting and its effective value' \
+'get:Print one setting' \
+'set:Change one setting in the config file' \
+    )
+    _describe -t commands 'soulseek-rs help config commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__config__subcmd__get_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__config__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help config get commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__config__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__config__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help config list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__config__subcmd__path_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__config__subcmd__path_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help config path commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__config__subcmd__set_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__config__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help config set commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__daemon_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__daemon_commands() {
+    local commands; commands=(
+'token:Print the token remote clients authenticate with' \
+'status:What a running daemon is doing' \
+'stop:Ask a running daemon to shut down' \
+    )
+    _describe -t commands 'soulseek-rs help daemon commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help daemon status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__stop_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__stop_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help daemon stop commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__token_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__daemon__subcmd__token_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help daemon token commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__download_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__download_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help download commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__get_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help get commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__message_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__message_commands() {
+    local commands; commands=(
+'send:Send a private message' \
+'read:Stream incoming private messages' \
+    )
+    _describe -t commands 'soulseek-rs help message commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__message__subcmd__read_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__message__subcmd__read_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help message read commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__message__subcmd__send_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__message__subcmd__send_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help message send commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__portmap_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__portmap_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help portmap commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__room_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__room_commands() {
+    local commands; commands=(
+'list:List public rooms and their user counts' \
+'say:Post a message to a room' \
+'users:List who is currently in a room' \
+'listen:Stream messages and joins/leaves from a room' \
+    )
+    _describe -t commands 'soulseek-rs help room commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__room__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__room__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help room list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__room__subcmd__listen_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__room__subcmd__listen_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help room listen commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__room__subcmd__say_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__room__subcmd__say_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help room say commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__room__subcmd__users_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__room__subcmd__users_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help room users commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__search_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__search_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help search commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__serve_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help serve commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares_commands() {
+    local commands; commands=(
+'list:List the configured share folders' \
+'add:Add a folder to the shares and save it to the config file' \
+'remove:Stop sharing a folder and save that to the config file' \
+'files:List every indexed file, the way \`browse\` lists a peer'\''s' \
+'reindex:Re-index the shares and report what the network will see' \
+'status:Report how many folders and files are indexed' \
+    )
+    _describe -t commands 'soulseek-rs help shares commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__files_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__files_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares files commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__reindex_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__reindex_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares reindex commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__shares__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__shares__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help shares status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__skills_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__skills_commands() {
+    local commands; commands=(
+'install:Write the skill into every agent found on this machine, replacing an older copy' \
+'uninstall:Remove the skill again' \
+'list:Show where the skill goes and what is there now' \
+    )
+    _describe -t commands 'soulseek-rs help skills commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__skills__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__skills__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help skills install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__skills__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__skills__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help skills list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__skills__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__skills__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help skills uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__transfer_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__transfer_commands() {
+    local commands; commands=(
+'cancel:Stop a download or upload; a cancelled download'\''s partial file is deleted' \
+    )
+    _describe -t commands 'soulseek-rs help transfer commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__transfer__subcmd__cancel_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__transfer__subcmd__cancel_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help transfer cancel commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__user_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__user_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help user commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__watch_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__watch_commands() {
+    local commands; commands=(
+'add:Start watching a user' \
+'remove:Stop watching a user' \
+'list:List the users being watched' \
+    )
+    _describe -t commands 'soulseek-rs help watch commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__watch__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__watch__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help watch add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__watch__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__watch__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help watch list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__watch__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__watch__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help watch remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__whoami_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__whoami_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help whoami commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__wish_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__wish_commands() {
+    local commands; commands=(
+'add:Store a query and search for it from now on' \
+'remove:Stop looking for a query' \
+'list:Print the stored queries' \
+'run:Search every stored query once and print what came back' \
+    )
+    _describe -t commands 'soulseek-rs help wish commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__wish__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__wish__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help wish add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__wish__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__wish__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help wish list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__wish__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__wish__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help wish remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__help__subcmd__wish__subcmd__run_commands] )) ||
+_soulseek-rs__subcmd__help__subcmd__wish__subcmd__run_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs help wish run commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message_commands] )) ||
+_soulseek-rs__subcmd__message_commands() {
+    local commands; commands=(
+'send:Send a private message' \
+'read:Stream incoming private messages' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs message commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__help_commands() {
+    local commands; commands=(
+'send:Send a private message' \
+'read:Stream incoming private messages' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs message help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs message help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__help__subcmd__read_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__help__subcmd__read_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs message help read commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__help__subcmd__send_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__help__subcmd__send_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs message help send commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__read_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__read_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs message read commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__message__subcmd__send_commands] )) ||
+_soulseek-rs__subcmd__message__subcmd__send_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs message send commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__portmap_commands] )) ||
+_soulseek-rs__subcmd__portmap_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs portmap commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room_commands] )) ||
+_soulseek-rs__subcmd__room_commands() {
+    local commands; commands=(
+'list:List public rooms and their user counts' \
+'say:Post a message to a room' \
+'users:List who is currently in a room' \
+'listen:Stream messages and joins/leaves from a room' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs room commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help_commands() {
+    local commands; commands=(
+'list:List public rooms and their user counts' \
+'say:Post a message to a room' \
+'users:List who is currently in a room' \
+'listen:Stream messages and joins/leaves from a room' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs room help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help__subcmd__listen_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help__subcmd__listen_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room help listen commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help__subcmd__say_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help__subcmd__say_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room help say commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__help__subcmd__users_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__help__subcmd__users_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room help users commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__listen_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__listen_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room listen commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__say_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__say_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room say commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__room__subcmd__users_commands] )) ||
+_soulseek-rs__subcmd__room__subcmd__users_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs room users commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__search_commands] )) ||
+_soulseek-rs__subcmd__search_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs search commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__serve_commands] )) ||
+_soulseek-rs__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs serve commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares_commands] )) ||
+_soulseek-rs__subcmd__shares_commands() {
+    local commands; commands=(
+'list:List the configured share folders' \
+'add:Add a folder to the shares and save it to the config file' \
+'remove:Stop sharing a folder and save that to the config file' \
+'files:List every indexed file, the way \`browse\` lists a peer'\''s' \
+'reindex:Re-index the shares and report what the network will see' \
+'status:Report how many folders and files are indexed' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs shares commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__files_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__files_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares files commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help_commands() {
+    local commands; commands=(
+'list:List the configured share folders' \
+'add:Add a folder to the shares and save it to the config file' \
+'remove:Stop sharing a folder and save that to the config file' \
+'files:List every indexed file, the way \`browse\` lists a peer'\''s' \
+'reindex:Re-index the shares and report what the network will see' \
+'status:Report how many folders and files are indexed' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs shares help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__files_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__files_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help files commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__reindex_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__reindex_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help reindex commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__help__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__help__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares help status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__reindex_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__reindex_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares reindex commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__shares__subcmd__status_commands] )) ||
+_soulseek-rs__subcmd__shares__subcmd__status_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs shares status commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills_commands] )) ||
+_soulseek-rs__subcmd__skills_commands() {
+    local commands; commands=(
+'install:Write the skill into every agent found on this machine, replacing an older copy' \
+'uninstall:Remove the skill again' \
+'list:Show where the skill goes and what is there now' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs skills commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__help_commands() {
+    local commands; commands=(
+'install:Write the skill into every agent found on this machine, replacing an older copy' \
+'uninstall:Remove the skill again' \
+'list:Show where the skill goes and what is there now' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs skills help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__help__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__help__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills help install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__help__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__help__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills help uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__install_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills install commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__skills__subcmd__uninstall_commands] )) ||
+_soulseek-rs__subcmd__skills__subcmd__uninstall_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs skills uninstall commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__transfer_commands] )) ||
+_soulseek-rs__subcmd__transfer_commands() {
+    local commands; commands=(
+'cancel:Stop a download or upload; a cancelled download'\''s partial file is deleted' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs transfer commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__transfer__subcmd__cancel_commands] )) ||
+_soulseek-rs__subcmd__transfer__subcmd__cancel_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs transfer cancel commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__transfer__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__transfer__subcmd__help_commands() {
+    local commands; commands=(
+'cancel:Stop a download or upload; a cancelled download'\''s partial file is deleted' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs transfer help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__transfer__subcmd__help__subcmd__cancel_commands] )) ||
+_soulseek-rs__subcmd__transfer__subcmd__help__subcmd__cancel_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs transfer help cancel commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__transfer__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__transfer__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs transfer help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__user_commands] )) ||
+_soulseek-rs__subcmd__user_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs user commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch_commands] )) ||
+_soulseek-rs__subcmd__watch_commands() {
+    local commands; commands=(
+'add:Start watching a user' \
+'remove:Stop watching a user' \
+'list:List the users being watched' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs watch commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__help_commands() {
+    local commands; commands=(
+'add:Start watching a user' \
+'remove:Stop watching a user' \
+'list:List the users being watched' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs watch help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__help__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch help add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__help__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__help__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch help remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__watch__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__watch__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs watch remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__whoami_commands] )) ||
+_soulseek-rs__subcmd__whoami_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs whoami commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish_commands] )) ||
+_soulseek-rs__subcmd__wish_commands() {
+    local commands; commands=(
+'add:Store a query and search for it from now on' \
+'remove:Stop looking for a query' \
+'list:Print the stored queries' \
+'run:Search every stored query once and print what came back' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs wish commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help_commands() {
+    local commands; commands=(
+'add:Store a query and search for it from now on' \
+'remove:Stop looking for a query' \
+'list:Print the stored queries' \
+'run:Search every stored query once and print what came back' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'soulseek-rs wish help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help__subcmd__add_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish help add commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help__subcmd__help_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish help help commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish help list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish help remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__help__subcmd__run_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__help__subcmd__run_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish help run commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__list_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish list commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__remove_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish remove commands' commands "$@"
+}
+(( $+functions[_soulseek-rs__subcmd__wish__subcmd__run_commands] )) ||
+_soulseek-rs__subcmd__wish__subcmd__run_commands() {
+    local commands; commands=()
+    _describe -t commands 'soulseek-rs wish run commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_soulseek-rs" ]; then
+    _soulseek-rs "$@"
+else
+    compdef _soulseek-rs soulseek-rs
+fi
