@@ -1,7 +1,7 @@
 git clone https://github.com/jandamm/zgenom.git "${HOME}/.config/zgenom"
 stow -d ./stow -t ~ navi
-rm ~/.zshrc
 stow -d ./stow -t ~ config
+stow -d ./stow -t ~ bin
 
 mkdir -p ~/.bin
 
