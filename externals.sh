@@ -6,10 +6,9 @@ stow -d ./stow -t ~ config
 mkdir -p ~/.bin
 
 wget "https://github.com/denisidoro/navi/releases/download/v2.24.0/navi-v2.24.0-x86_64-unknown-linux-musl.tar.gz"
-# atool --extract navi-*
+atool --extract-to /tmp navi-*
 mv navi ~/.bin/
 chmod +x ~/.bin/navi
-# rm navi-*
 
 FONTS="./fonts"
 FONT_DIR="$HOME/.local/share/fonts/"
