@@ -11,14 +11,19 @@ one line
 git clone "https://github.com/sarenki-hm/dotfiles.git" && sudo chmod -R +x ./install.sh && ./install.sh
 
 
+After I install opensuse with default installation process I see that I have the home folser ass btrfs subvolume how to remove it from from subvolume, I don't want to make snapshots of /home
 sudo snapper list-configs
+By default you should only see root. If you also see a home config, delete it:
+If you also see home, remove it with sudo snapper -c home delete-config.
 sudo btrfs subvolume list -p / 
 
 atool alternative
 install - failure 
 remove @home volume
 tdlr
-path for bin 
-navi list
+navi list? maybe add more
 git frontend 
-nerd font
+https://flathub.org/en/apps/org.gitfourchette.gitfourchette 
+
+
+p10k configure
