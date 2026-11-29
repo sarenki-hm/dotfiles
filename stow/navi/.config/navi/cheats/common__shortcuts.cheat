@@ -1,18 +1,6 @@
 % shortcuts
 @ util
 
-#kindle2anki
-java -jar "$HOME/.local/bin/kindle2anki.jar" --config.path="$HOME/.config/kindle2anki/kindle-vocab"
-
-# ghgrab download in the current folder
-ghgrab <repo> --cwd --no-folder
-
-# ghgrab release  Extract archives after download
-ghgrab rel <repo> --extract
-
-# ghgrab release download package
-ghgrab rel <repo>
-
 # soulseek
 soulseek-rs search "<query>" | fzf --exact --ignore-case --multi | soulseek-rs download --stdin
 
@@ -24,33 +12,9 @@ distrobox export --bin
 
 $ distrobox-list: distrobox list | awk -F'|' 'NR!=1 {print $2}'
 
-# chezmoi apply managed
-chezmoi apply <force> $HOME/<chezmoi-managed>
-
-# chezmoi apply source
-chezmoi apply <force> --source-path <chezmoi-files>
-
-# chezmoi apply
-chezmoi apply --include <type> <force>
-$ chezmoi-files: fd -t f ~/.local/share/chezmoi/
-$ chezmoi-managed: chezmoi managed
-$ type: echo "files\nexternals\nall"
-$ force: echo " \n--force"
-
-# wormhole receive
-wormhole receive
-
-# wormhole send 
-wormhole send <text> <file>
-
-$ text: echo " \n--text"
 
 # gnucash
 WEBKIT_DISABLE_COMPOSITING_MODE=1 gnucash
-
-# image preview 
-timg -U --grid=<int> --title --center --clear -p <pixelation> <files>
-$ pixelation: echo -e "kitty\nsixel\nhalf"
 
 # hard remove/prune files
 gomi --prune <duration>
@@ -63,9 +27,6 @@ pueue log -afj | fx 'Object.values(this).filter(x => x.task?.status?.Done?.resul
 pueue log -g <groups>
 $ groups: pueue group -j | fx 'Object.keys(this).join("\n")'
 
-# start gemini
-npx https://github.com/google-gemini/gemini-cli
-
 # qr code -provide content or select clipboard
 eval "<clip>" | qrencode -t UTF8
 $ clip-op: echo -e "clip\nselect"
@@ -73,23 +34,3 @@ $ clip:  bb -o '(case "<clip-op>" "clip" "clipcat.clj clip" "select" "clipcat.cl
 # $ clip:  bb -o '(case "<clip-op>" "clip" "clipster -oc" "select" "clipster -op" "echo <clip-op>")'
 # echo 'qrencode -t UTF8 "$(<clip>)"'
 #
-# echo <content> | curl -F-=\<- qrenco.de
-
-# ffmpeg increase volume; double around 2-3
-ffmpeg -i <file> -af "speechnorm,volume=<double>" "<base>-loud.<ext>"
-
-# ffmpeg convert file types
-ffmpeg -i <file> -q:a 2 <output>
-
-# ffmpeg convert file types bunch
-for f in *.<ffmpeg-ext-in>; do ffmpeg -i "$f" -q:a 2 "${f%.<ffmpeg-ext-in>}.mp3"; done
-# ffmpeg -i <file> -c:a libmp3lame -q:a 2 output.mp3
-
-$ ffmpeg-ext-in
-$ file: find . -maxdepth 1 -type f 
-$ base: basename <file> .<ext>
-# split filename and extention
-$ ext:  bb -o '(str/trim (last (str/split "<file>" #"\.")))'
-# $ file: find . -maxdepth 1 -type f --- --expand
-# $ ext: echo "<file>" | bb -o '(str/trim (last (str/split (slurp *in*) #"\.")))'
-# $ ext: echo "<file>" | awk -F. '{print $NF}' # doesn't trim
