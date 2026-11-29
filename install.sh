@@ -4,13 +4,20 @@ sudo zypper install -y zsh
 chsh -s $(which zsh)
 
 # sudo zypper install -y go rust luajit lua54-devel lua-fennel podman
-sudo zypper install -y wget rofi wezterm curl gawk wget mpv mpv-mpris 7zip chromium fzf fd ripgrep stow
-sudo zypper install -y tealdeer 
-sudo zypper install -y bat eza yad 
-sudo zypper install -y meld qalculate-gtk fx
-sudo zypper install -y zathura-plugin-pdf-mupdf zathura-plugin-cb
-sudo zypper install -y --no-recommends git clojure keepassxc 
-sudo zypper install -y --no-recommends atool
+sudo zypper addrepo -f https://download.opensuse.org/repositories/Archiving/16.1/Archiving.repo
+sudo zypper ar -f https://download.opensuse.org/repositories/utilities/16.1/utilities.repo
+sudo zypper refresh
+
+for pkg in wget rofi wezterm curl gawk wget mpv mpv-mpris 7zip chromium fzf fd ripgrep stow bat eza yad meld qalculate-gtk fx tealdeer zathura-plugin-pdf-mupdf zathura-plugin-cb; do
+  sudo zypper install -y "$pkg" || printf '\033[31mSkipping %s\033[0m\n' "$pkg"
+done
+
+
+# verify alternatives
+# tealdeer  tlrc zathura-plugin-pdf-mupdf zathura-plugin-cb
+for pkg in git clojure keepassxc atool; do
+	sudo zypper install -y --no-recommends "$pkg" || printf '\033[31mSkipping %s\033[0m\n' "$pkg"
+done
 #packman
 sudo zypper install -y opi
 # OPI
